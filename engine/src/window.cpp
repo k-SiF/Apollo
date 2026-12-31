@@ -1,6 +1,6 @@
 #ifdef _WIN32
-#include <dwmapi.h>
-#pragma comment(lib, "dwmapi.lib")
+    #include <dwmapi.h>
+    #pragma comment(lib, "dwmapi.lib")
 #endif
 
 #include <apollo/window.h>
@@ -111,9 +111,13 @@ namespace apollo {
                 // BORDERLESS fullscreen: a windowed window (NULL monitor) with no
                 // decorations, sized to fill the screen. Still composited by DWM,
                 // so it's STREAMABLE and alt-tab friendly. Pacing is compositor's.
+                int height = vid->height;
+                #ifdef _WIN32
+                    height += 1; // dodge the Windows fullscreen-optimization stutter
+                #endif 
                 glfwSetWindowAttrib(m_window, GLFW_DECORATED, GLFW_FALSE);
                 glfwSetWindowMonitor(m_window, nullptr, 0, 0,
-                                     vid->width, vid->height + 1, 0);
+                                     vid->width, height, 0);
                 break;
             }
         }

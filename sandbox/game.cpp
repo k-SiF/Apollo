@@ -65,6 +65,8 @@ void Game::start() {
 
     m_player->setAudio(&m_audio);
 
+    Tilemap map = loadTiledMap("assets/maps/mono.json", m_resources);
+
     setMode(WindowMode::Windowed);
 }
 

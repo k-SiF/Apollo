@@ -40,16 +40,20 @@ add_library(apollo_engine
     engine/src/image.cpp
     engine/src/audio.cpp
     engine/src/font.cpp
-    engine/src/spritebatch.cpp)
+    engine/src/spritebatch.cpp
+    engine/src/tilemap.cpp)
 
 target_include_directories(apollo_engine
     PUBLIC engine/include           # users see headers under here
-    PRIVATE engine/include/apollo thirdparty/stb thirdparty/miniaudio)  # engine's own .cpp can use short includes
+    PRIVATE engine/include/apollo thirdparty/stb thirdparty/miniaudio thirdparty/json)  # engine's own .cpp can use short includes
 
 target_link_libraries(apollo_engine PRIVATE glfw glad)
 target_link_libraries(apollo_engine PUBLIC glm)
 target_compile_definitions(apollo_engine PRIVATE GLFW_INCLUDE_NONE)
     
+find_package(Threads REQUIRED)
+target_link_libraries(apollo_engine PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
+
 # --- Sandbox ---
 file(GLOB SANDBOX_SOURCES CONFIGURE_DEPENDS sandbox/*.cpp)
 add_executable(sandbox ${SANDBOX_SOURCES})
@@ -63,5 +67,5 @@ add_custom_command(TARGET sandbox POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
     ${CMAKE_SOURCE_DIR}/sandbox/assets $<TARGET_FILE_DIR:sandbox>/assets)
 
-find_package(Threads REQUIRED)
-target_link_libraries(apollo_engine PRIVATE Threads::Threads)
+# --- Sunshard (AI-built game + tests) ---
+add_subdirectory(sandboxAI)

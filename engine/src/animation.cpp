@@ -24,7 +24,6 @@ namespace apollo {
                     break;
                 }
             }
-
         }
     }
 
@@ -39,7 +38,7 @@ namespace apollo {
     }
 
     // Helper functions
-
+    
     std::vector<Frame> framesFromTextures(const std::vector<Texture*>& textures) {
         std::vector<Frame> frames;
         frames.reserve(textures.size());
