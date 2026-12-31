@@ -68,4 +68,6 @@ add_custom_command(TARGET sandbox POST_BUILD
     ${CMAKE_SOURCE_DIR}/sandbox/assets $<TARGET_FILE_DIR:sandbox>/assets)
 
 # --- Sunshard (AI-built game + tests) ---
-add_subdirectory(sandboxAI)
+if(EXISTS "${CMAKE_SOURCE_DIR}/sandboxAI/CMakeLists.txt")
+    add_subdirectory(sandboxAI)
+endif()
