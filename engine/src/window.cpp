@@ -176,7 +176,12 @@ namespace apollo {
                 glfwSwapInterval(0);
             }
         #else
-            glfwSwapInterval(1);
+            // Wayland: Vsync swap freezes while the window is hidden
+            if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) {
+                glfwSwapInterval(0);
+            } else {
+                glfwSwapInterval(1);
+            }
         #endif
     }
 
